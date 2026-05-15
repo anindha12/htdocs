@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Anindhaprasun</title>
+    
+    <style>
+        @font-face {
+            font-family: "Monocraft";
+            src: url("Monocraft.ttf") format("truetype");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Monocraft", monospace;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            overflow-x: hidden;
+            transition: transform 0.1s; /* Smooths out the shake effect slightly */
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 95%;
+            margin: 20px auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background: #222;
+            border-radius: 16px;
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid #333;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #bbb;
+            padding: 10px 18px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        #matrix-btn {
+            background: #111;
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #matrix-btn:hover {
+            background: #ff0000;
+            color: white;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        /* CONTACT SECTION */
+        h1 { margin-top: 50px; font-size: 2.5rem; text-align: center; }
+        h2 { margin-bottom: 30px; text-align: center; color: #00ffcc; }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .contact-card {
+            background: #222;
+            border: 1px solid #333;
+            width: 80%;
+            max-width: 600px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+
+        .contact-card a {
+            color: #00ffcc;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-card p {
+            color: #bbb;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .profile-pic {
+            display: block;
+            margin: 40px auto;
+            width: 300px;
+            border-radius: 15px;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><button id="matrix-btn">DO NOT TOUCH</button></li>
+    </ul>
+</nav>
+
+<h1>My Socials</h1>
+<h2>Let's Connect</h2>
+<div class="contact-container">
+    <!-- YouTube -->
+    <div class="contact-card">
+        <p>YouTube Channel</p>
+        <a href="https://youtube.com/@mr.whiteisreallycool" target="_blank">@mr.whiteisreallycool</a>
+    </div>
+
+    <!-- Discord -->
+    <div class="contact-card">
+        <p>Discord Username</p>
+        <a href="https://discord.com/users/anindha" target="_blank">anindha</a>
+    </div>
+
+    <!-- Email - Now showing the full address -->
+    <div class="contact-card">
+        <p>Email Address</p>
+        <a href="mailto:Anindha.anu@gmail.com">Anindha.anu@gmail.com</a>
+    </div>
+
+    <!-- Phone - Now showing the full number -->
+    <div class="contact-card">
+        <p>Phone Number</p>
+        <a href="tel:+8801302915747">+880 130-291-5747</a>
+    </div>
+</div>
+</div>
+
+<img src="IMG_5964.jpg" alt="Anindhaprasun Singha" class="profile-pic">
+
+<script>
+    /* GLITCH MODE EASTER EGG */
+    document.getElementById("matrix-btn").addEventListener("click", glitchMode);
+
+    function glitchMode() {
+        // Create a glitch overlay
+        const overlay = document.createElement("div");
+        overlay.style.position = "fixed";
+        overlay.style.top = "0";
+        overlay.style.left = "0";
+        overlay.style.width = "100vw";
+        overlay.style.height = "100vh";
+        overlay.style.backgroundColor = "rgba(255, 0, 0, 0.1)"; // Red flash
+        overlay.style.zIndex = "10000";
+        overlay.style.pointerEvents = "none";
+        document.body.appendChild(overlay);
+
+        // Create random "static" glitch lines
+        for (let i = 0; i < 15; i++) {
+            const line = document.createElement("div");
+            line.style.position = "absolute";
+            line.style.width = "100%";
+            line.style.height = Math.random() * 20 + "px";
+            line.style.backgroundColor = "rgba(0, 255, 204, 0.3)";
+            line.style.top = Math.random() * 100 + "%";
+            overlay.appendChild(line);
+            
+            line.animate([
+                { transform: 'translateX(-100%)' },
+                { transform: 'translateX(100%)' }
+            ], {
+                duration: Math.random() * 200 + 100,
+                iterations: Infinity
+            });
+        }
+
+        // Shake the body
+        const shakeInterval = setInterval(() => {
+            document.body.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
+            document.body.style.filter = `invert(${Math.random() * 10}%) contrast(200%)`;
+        }, 50);
+
+        console.warn("CRITICAL ERROR: UNAUTHORIZED ACCESS DETECTED");
+
+        // Stop after 3 seconds
+        setTimeout(() => {
+            clearInterval(shakeInterval);
+            overlay.remove();
+            document.body.style.transform = "translate(0,0)";
+            document.body.style.filter = "none";
+            alert("SYSTEM SECURED. PROCEED WITH CAUTION.");
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>

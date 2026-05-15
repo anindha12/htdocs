@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Anindhaprasun</title>
+    <style>
+        /* 1. CORE STYLES & FONTS */
+        @font-face {
+            font-family: "Monocraft";
+            src: url("Monocraft.ttf") format("truetype");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Monocraft", monospace;
+        }
+
+        body {
+            background-color: #1a1a1a; /* Dark theme background */
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* 2. NAVBAR (Matched to About page) */
+        .navbar {
+            width: 95%;
+            margin: 20px auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background: #222;
+            border-radius: 16px;
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid #333;
+            transition: 0.4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .navbar:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            border-color: lime;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a, #matrix-btn {
+            text-decoration: none;
+            color: #bbb;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            text-shadow: 0 0 10px white;
+        }
+
+        #matrix-btn {
+            background: #111;
+            border: 1px solid lime;
+            color: lime;
+        }
+
+        #matrix-btn:hover {
+            background: lime;
+            color: black;
+            box-shadow: 0 0 20px lime;
+        }
+
+        /* 3. CONTENT STYLING */
+        .hero-section {
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        h1 { font-size: 3rem; color: #00ffcc; margin-bottom: 10px; }
+        h2 { font-size: 1.5rem; color: #888; margin-bottom: 20px; }
+        
+        .bio {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        /* 4. PROFILE PICTURE WITH GLOW */
+        .profile-pic {
+            display: block;
+            margin: 0 auto;
+            width: 350px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #333;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            transition: 0.5s;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.5);
+            border-color: #00ffcc;
+        }
+
+        canvas { pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="Home.html">Home</a></li>
+    <li><a href="About.html">About</a></li>
+    <li><a href="Contact.html">Contact</a></li>
+    <li><button id="matrix-btn">DO NOT TOUCH</button></li>
+  </ul>
+</nav>
+
+<div class="hero-section">
+    <h1>Home Page</h1>
+    <h2>Welcome to my digital space.</h2>
+    <p class="bio">
+        Hi, I'm <strong>Anindhaprasun Singha</strong>, a passionate web developer.<br>
+        I love creating beautiful and functional websites using HTML, CSS, JavaScript, and Python.
+    </p>
+    
+    <img src="IMG_5964.jpg" alt="Anindhaprasun Singha" class="profile-pic">
+</div>
+
+<script>
+/* MATRIX MODE LOGIC */
+document.getElementById("matrix-btn").addEventListener("click", matrixMode);
+
+function matrixMode(){
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  document.body.appendChild(canvas);
+
+  canvas.style.position = "fixed";
+  canvas.style.top = 0;
+  canvas.style.left = 0;
+  canvas.style.zIndex = 9999;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = "01";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = [];
+
+  for(let i = 0; i < columns; i++){ drops[i] = 1; }
+
+  function draw(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++){
+      const text = letters[Math.floor(Math.random()*letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if(drops[i] * fontSize > canvas.height && Math.random() > 0.975){ drops[i] = 0; }
+      drops[i]++;
+    }
+  }
+
+  const interval = setInterval(draw, 33);
+  setTimeout(() => {
+    clearInterval(interval);
+    canvas.remove();
+  }, 10000);
+}
+</script>
+    
+</body>
+</html>

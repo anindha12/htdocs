@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">          
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Anindhaprasun</title>
+    
+    <style>
+        @font-face {
+            font-family: "Monocraft";
+            src: url("Monocraft.ttf") format("truetype");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Monocraft", monospace;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            width: 95%;
+            margin: 20px auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background: #222;
+            border-radius: 16px;
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid #333;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #bbb;
+            padding: 10px 18px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        #matrix-btn {
+            background: #111;
+            border: 1px solid red;
+            color: red;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #matrix-btn:hover {
+            background: red;
+            color: white;
+            box-shadow: 0 0 20px red;
+        }
+
+        /* MAIN CONTENT */
+        h1 { margin-top: 50px; font-size: 3rem; text-align: center; color: #fff; }
+        
+        #typing-text {
+            width: 70%;
+            color: #00ffcc;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin: 30px auto;
+            min-height: 100px;
+        }
+
+        /* CHATBOX UI */
+        .assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            background: #222;
+            border: 2px solid #444;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .assistant h2 {
+            background: #333;
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        #chat {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #111;
+            scroll-behavior: smooth;
+        }
+
+        .user {
+            align-self: flex-end;
+            background: #0056b3;
+            padding: 8px 12px;
+            border-radius: 12px 12px 0 12px;
+            max-width: 80%;
+            font-size: 13px;
+        }
+
+        .bot {
+            align-self: flex-start;
+            background: #333;
+            color: #00ff00;
+            padding: 8px 12px;
+            border-radius: 12px 12px 12px 0;
+            max-width: 80%;
+            font-size: 13px;
+            border: 1px solid #444;
+            line-height: 1.4;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+            background: #222;
+            gap: 5px;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .input-area input {
+            flex: 1;
+            background: #000;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .input-area button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><button id="matrix-btn">DO NOT TOUCH</button></li>
+    </ul>
+</nav>
+
+<h1>About me</h1>
+<center><p id="typing-text"></p></center>
+
+<!-- CORRECTED CHATBOX UI -->
+<div class="assistant">
+    <h2>Anindha's Bot</h2>
+    <div id="chat">
+        <div class="bot">Hi! I'm the local bot. Ask me about Anindha!</div>
+    </div>
+    
+    <!-- SUGGESTION BUTTONS -->
+    <div id="suggestions" style="padding: 5px; display: flex; gap: 5px; flex-wrap: wrap; background: #222; border-top: 1px solid #444;">
+        <button onclick="sendQuick('Age?')" style="font-size: 10px; padding: 5px; cursor: pointer; background: #333; color: #00ffcc; border: 1px solid #444; border-radius: 4px;">Age?</button>
+        <button onclick="sendQuick('Hardware Specs?')" style="font-size: 10px; padding: 5px; cursor: pointer; background: #333; color: #00ffcc; border: 1px solid #444; border-radius: 4px;">Tech Specs?</button>
+        <button onclick="sendQuick('Favorite Games?')" style="font-size: 10px; padding: 5px; cursor: pointer; background: #333; color: #00ffcc; border: 1px solid #444; border-radius: 4px;">Games?</button>
+    </div>
+
+    <!-- SINGLE INPUT AREA -->
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask me something...">
+        <button onclick="askAI()">Send</button>
+    </div>
+</div>
+
+<script>
+    /* 1. SELF-DESTRUCT */
+    document.getElementById("matrix-btn").addEventListener("click", selfDestruct);
+
+    function selfDestruct() {
+        let count = 5;
+        const btn = document.getElementById("matrix-btn");
+        btn.disabled = true;
+
+        const overlay = document.createElement("div");
+        overlay.style = "position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(255,0,0,0.4); z-index:10000; display:flex; justify-content:center; align-items:center; flex-direction:column; pointer-events:none;";
+        overlay.innerHTML = `<h1 id="countdown" style="font-size:10rem; color:white;">5</h1><p>SELF-DESTRUCT INITIATED</p>`;
+        document.body.appendChild(overlay);
+
+        const timer = setInterval(() => {
+            count--;
+            document.getElementById("countdown").innerText = count;
+            if (count <= 0) {
+                clearInterval(timer);
+                document.body.innerHTML = `
+                    <div style="background:black; height:100vh; width:100vw; display:flex; justify-content:center; align-items:center; color:red; flex-direction:column;">
+                        <h1>[ SYSTEM DELETED ]</h1>
+                        <button onclick="location.reload()" style="margin-top:20px; font-family:'Monocraft'; padding:10px; cursor:pointer;">REBOOT</button>
+                    </div>`;
+            }
+        }, 1000);
+    }
+
+    /* 2. TYPING EFFECT */
+    const bio = `Hi, I'm Anindhaprasun Singha, an 11-year-old web developer in Class 6. I love gaming, coding, and phone specs. I also like to play video games!`;
+    let charIndex = 0;
+    function type() {
+        if (charIndex < bio.length) {
+            document.getElementById("typing-text").innerHTML += bio.charAt(charIndex);
+            charIndex++;
+            setTimeout(type, 30);
+        }
+    }
+    type();
+
+    /* 3. SIMULATED AI LOGIC */
+    
+    // Function for the suggestion buttons
+    function sendQuick(text) {
+        document.getElementById("userInput").value = text;
+        askAI();
+    }
+
+    function askAI() {
+        const input = document.getElementById("userInput");
+        const chat = document.getElementById("chat");
+        const msg = input.value.trim().toLowerCase();
+
+        if(!msg) return;
+
+        // Add user message to chat
+        chat.innerHTML += `<div class="user">${input.value}</div>`;
+        const currentInput = input.value; // Save it before clearing
+        input.value = "";
+        
+        // Add loading state
+        const loading = document.createElement("div");
+        loading.className = "bot";
+        loading.innerText = "Thinking...";
+        chat.appendChild(loading);
+        chat.scrollTop = chat.scrollHeight;
+
+        setTimeout(() => {
+            loading.remove();
+            let response = "";
+
+            if (msg.includes("hello") || msg.includes("hi")) {
+                response = "Hey there! I'm Anindhaprasun's virtual bot. Want to know about his projects or games?";
+            } 
+            else if (msg.includes("who are you") || msg.includes("anindha")) {
+                response = "Anindhaprasun Singha is an 11-year-old web developer in Class 6. He built this site!";
+            } 
+            else if (msg.includes("age") || msg.includes("old")) {
+                response = "He was born on Nov 4, 2014. He's 11 years old.";
+            }
+            else if (msg.includes("spec") || msg.includes("phone") || msg.includes("chip")) {
+                response = "He's a spec expert! He loves the Snapdragon 8 series and mobile tech.";
+            }
+            else if (msg.includes("game") || msg.includes("roblox") || msg.includes("minecraft")) {
+                response = "He loves Roblox, Minecraft, and Rec Room. He's also into PC!";
+            }
+            else if (msg.includes("anime") || msg.includes("jjk")) {
+                response = "Jujutsu Kaisen are his favorites!";
+            }
+            else if (msg.includes("food")) {
+                response = "Pizza and Ramen all day! 🍕🍜";
+
+            }
+            else if (msg.includes("what is this")) {
+                response = "This is Anindhaprasun's personal website! It showcases his projects, games, and interests.";
+            }
+            else if (msg.includes("do") || msg.includes("about") || msg.includes("who is he")) {
+                response = "He's a talented 11-year-old web developer! He loves coding, gaming, and exploring new technologies. He also has a great sense of humor and is always up for a challenge!. He plays Musical Instruments too!";
+            }
+            else {
+                response = "I'm not sure, but Anindha probably knows! Try asking about his coding skills, age, or games.";
+            }
+
+            chat.innerHTML += `<div class="bot">${response}</div>`;
+            chat.scrollTop = chat.scrollHeight;
+        }, 600);
+    }
+    
+
+    // Allow pressing "Enter" to send
+    document.getElementById("userInput").addEventListener("keypress", (e) => {
+        if(e.key === "Enter") askAI();
+    });
+</script>
+</script>
+</body>
+</html>

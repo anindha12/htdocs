@@ -1,0 +1,97 @@
+@font-face {
+  font-family: 'Monocraft';
+  src: url('Monocraft.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body, h1, h2, h3 {
+  font-family: 'Monocraft', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+}
+ h1 {
+  font-size: 70px;
+  font-weight: 600;
+  background-image: linear-gradient(to left, #050210, #b393d3);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: white;
+  min-height: 100vh;
+  font-family: 'Monocraft', sans-serif;
+}
+.typewriter {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  font-family: 'Monocraft', monospace;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  text-align: justify;
+  ;
+  font-size: 4em;
+  background-image: linear-gradient(
+    to right,
+    red, orange, yellow, green, blue, indigo, violet, red
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+
+}
+
+.typed-text {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  font-family: 'Monocraft', monospace;
+  animation: typing 3.5s steps(30, end) forwards, blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange }
+}
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('Monocraft.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}   
+body {
+  margin: 0;
+  height: 100vh;
+  position: relative; /* Establishes positioning context */
+  font-family: 'Monocraft', monospace;
+}   
+
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background-color: rgba(255, 255, 255, 0.5); /* White at 50% opacity */
+  z-index: -1; /* Places it behind content */
+}
+
